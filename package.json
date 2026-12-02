@@ -29,7 +29,8 @@
     },
     "@vercel/cli-config": {
       "zod": "^4.6.7"
-    }
+    },
+    "tar": "^8.0.5"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
