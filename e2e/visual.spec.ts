@@ -1,7 +1,8 @@
 import { test, expect, type Page } from '@playwright/test';
 
 // Screenshot tests: an unintended visual change fails CI. Baselines are Linux renders made
-// in CI (fonts render differently elsewhere), so these run only on Linux and only in Chromium.
+// in CI (fonts render differently elsewhere), so these run only on Linux, in the Chromium
+// projects: desktop (chromium) and phone (mobile).
 // After an intended change, refresh them: see "Screenshot tests" in the README.
 test.skip(({ browserName }) => browserName !== 'chromium' || process.platform !== 'linux', 'Linux Chromium baselines only');
 

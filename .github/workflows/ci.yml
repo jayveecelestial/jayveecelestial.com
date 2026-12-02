@@ -63,9 +63,9 @@ jobs:
       - run: npx playwright install --with-deps ${{ matrix.project == 'mobile' && 'chromium' || matrix.project }}
       - run: npx playwright test --project=${{ matrix.project }} ${{ inputs.update-snapshots && '--update-snapshots' || '' }}
       - uses: actions/upload-artifact@v7
-        if: inputs.update-snapshots && matrix.project == 'chromium'
+        if: inputs.update-snapshots && (matrix.project == 'chromium' || matrix.project == 'mobile')
         with:
-          name: screenshot-baselines
+          name: screenshot-baselines-${{ matrix.project }}
           path: e2e/*-snapshots
           retention-days: 7
       - uses: actions/upload-artifact@v7
