@@ -1,0 +1,19 @@
+name: Live check
+
+# Checks the live site once a day without side effects (see scripts/live-check.sh).
+# GitHub emails the repo owner when a scheduled run fails.
+on:
+  schedule:
+    - cron: '17 5 * * *' # 05:17 UTC, 08:17 Riyadh
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: bash scripts/live-check.sh
