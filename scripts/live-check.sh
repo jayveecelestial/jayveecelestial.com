@@ -18,9 +18,13 @@ check() { # name, expected, actual
 
 status() { curl -s -o /dev/null -w '%{http_code}' -A "$UA" --max-time 20 "$@"; }
 
+# Download fully, then search. Piping curl into grep -q races: GNU grep stops at the first
+# match, curl then fails writing the rest, and pipefail turns that into a failed check.
+home="$(curl -s -A "$UA" --max-time 20 "$SITE/")"
+headers="$(curl -sI -A "$UA" --max-time 20 "$SITE/")"
 check "home page" 200 "$(status "$SITE/")"
-check "home page names Jayvee" yes "$(curl -s -A "$UA" --max-time 20 "$SITE/" | grep -q 'Jayvee Celestial' && echo yes || echo no)"
-check "CSP header sent" yes "$(curl -sI -A "$UA" --max-time 20 "$SITE/" | grep -qi '^content-security-policy:.*script-src' && echo yes || echo no)"
+check "home page names Jayvee" yes "$(grep -q 'Jayvee Celestial' <<<"$home" && echo yes || echo "no (${#home} bytes)")"
+check "CSP header sent" yes "$(grep -qi '^content-security-policy:.*script-src' <<<"$headers" && echo yes || echo no)"
 check "plain view" 200 "$(status "$SITE/?view=plain")"
 check "RSS feed" 200 "$(status "$SITE/rss.xml")"
 check "unknown page is 404" 404 "$(status "$SITE/live-check-no-such-page")"
