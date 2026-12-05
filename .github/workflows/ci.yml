@@ -4,6 +4,13 @@ on:
   pull_request:
   push:
     branches: [main]
+  # Run by hand with "update snapshots" ticked to get fresh screenshot baselines as an artifact.
+  workflow_dispatch:
+    inputs:
+      update-snapshots:
+        description: Write new screenshot baselines and upload them as an artifact
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -54,7 +61,13 @@ jobs:
           path: .vercel/output/static
       # mobile runs on Chromium.
       - run: npx playwright install --with-deps ${{ matrix.project == 'mobile' && 'chromium' || matrix.project }}
-      - run: npx playwright test --project=${{ matrix.project }}
+      - run: npx playwright test --project=${{ matrix.project }} ${{ inputs.update-snapshots && '--update-snapshots' || '' }}
+      - uses: actions/upload-artifact@v7
+        if: inputs.update-snapshots && (matrix.project == 'chromium' || matrix.project == 'mobile')
+        with:
+          name: screenshot-baselines-${{ matrix.project }}
+          path: e2e/*-snapshots
+          retention-days: 7
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
