@@ -14,14 +14,14 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
-    "@astrojs/rss": "^4.0.19",
-    "@astrojs/sitemap": "^3.7.6",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.7",
     "@astrojs/vercel": "^11.0.22",
-    "@fontsource/red-hat-display": "^5.3.0",
-    "@fontsource/red-hat-text": "^5.3.0",
+    "@fontsource/red-hat-display": "^5.3.1",
+    "@fontsource/red-hat-text": "^5.3.1",
     "@vercel/analytics": "^2.0.1",
     "@vercel/blob": "^2.9.0",
-    "astro": "^7.4.13"
+    "astro": "^7.4.14"
   },
   "overrides": {
     "@vercel/routing-utils": {
@@ -34,6 +34,6 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
-    "@playwright/test": "^1.65.1"
+    "@playwright/test": "^1.65.2"
   }
 }
